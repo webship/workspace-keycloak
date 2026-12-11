@@ -19,13 +19,15 @@
     "features",
     "scripts",
     "testing",
-    "README.md"
+    "README.md",
+    "i18n"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.app.json",
     "prepare": "npm run build",
     "test": "npm run build && node --test dist/tests/*.test.js",
-    "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json --noEmit"
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
   },
   "workspacePlugin": {
     "name": "keycloak",
@@ -94,11 +96,14 @@
     },
     "features": [
       "features/keycloak.feature"
-    ]
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "@webship.co/workspace-plugin-api": "^1.0.14",
     "keycloak-js": "26.2.5",
     "typescript": "^5.9.0"
   },

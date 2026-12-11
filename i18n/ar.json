@@ -1,0 +1,16 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site that signs in through it, and the project's mail catcher for its mail (https://": ".ddev.site الذي يسجّل الدخول عبره، ومُلتقِط البريد في المشروع لبريده (https://",
+  ".ddev.site/auth,": ".ddev.site/auth،",
+  "\"` runs the server's admin CLI (kcadm.sh) as the admin of the master realm,": "\"` يشغّل واجهة سطر أوامر الإدارة للخادم (kcadm.sh) بصفة مسؤول نطاق master،",
+  "` imports a realm file of one's own) and makes the workspace account the admin of the master realm,": "` يستورد ملف نطاق خاصًا بك) ويجعل حساب مساحة العمل مسؤول نطاق master،",
+  "` says what the server is; `--kcadm \"": "` يخبر بماهية الخادم؛ `--kcadm \"",
+  "` sets up webship-js with the Keycloak step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Keycloak؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`--install` imports the test realm (`--realm": "`--install` يستورد نطاق الاختبار (`--realm",
+  "`bash cmd-keycloak-project.sh": "`bash cmd-keycloak-project.sh",
+  "`bash cmd-tools-keycloak-admin.sh": "`bash cmd-tools-keycloak-admin.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "the official image (quay.io/keycloak/keycloak) in development mode, a service of a generic DDEV project behind its web server at https://": "الصورة الرسمية (quay.io/keycloak/keycloak) في وضع التطوير، خدمةً ضمن مشروع DDEV عام خلف خادم الويب الخاص به على https://",
+  "with a small test app at https://": "مع تطبيق اختبار صغير على https://",
+  "Keycloak": "Keycloak"
+}
