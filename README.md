@@ -1,5 +1,9 @@
 # @webship.co/workspace-keycloak
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-keycloak) · [GitHub](https://github.com/webship/workspace-keycloak) · [Issues](https://github.com/webship/workspace-keycloak/issues) · [Releases](https://github.com/webship/workspace-keycloak/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/keycloak) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Keycloak for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a
 real Keycloak sign-in server in containers (the official image in development mode, a realm imported from a
 file, and a small test app next to it that signs in through it), a tool for the server's own admin CLI, the
@@ -15,7 +19,7 @@ has no Users menu, and the test users items of its Tests menu are not for it. Se
 It is made from the reference platform plugin, `@webship.co/workspace-wordpress`, and runs its server the way
 the Discourse plugin runs its forum: a generic project, and the platform's own image as a service of it.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -24,6 +28,8 @@ bash core/scripts/plugins.sh --activate keycloak --with-needs                   
 bash core/scripts/plugins.sh --install keycloak                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure keycloak                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require keycloak --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove keycloak` then takes the package
@@ -101,6 +107,19 @@ is its container image. The plugin keeps the shape of the reference and changes 
 
 No public domain, no hosted service and no account anywhere: the app and the server answer at
 `https://<name>.ddev.site` through the container tool's router.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Keycloak (the build makes them with its own tools).
+
+| User | Role in Keycloak | What they can do |
+| --- | --- | --- |
+| `administrator` | realm-management realm-admin | Administers the realm |
+| `editor` | realm role editor (app role) | A user an app grants editor rights |
+| `user` | (default roles) | Signs in, account console |
+| `otpuser` | (default roles) + OTP credential | Two-step sign-in |
+
+Roles as Keycloak documents them: https://www.keycloak.org/docs/latest/server_admin/#assigning-permissions-and-access-using-roles-and-groups
 
 ## The commands
 
